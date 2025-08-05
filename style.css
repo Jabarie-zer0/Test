@@ -1,0 +1,204 @@
+/* ================== GLOBAL STYLES ================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f8;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ================== NAVBAR ================== */
+nav {
+  background: #111;
+  padding: 10px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+nav ul li {
+  margin: 0 15px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #ff9800;
+}
+
+/* Add space below navbar */
+header, section {
+  margin-top: 60px;
+}
+
+/* ================== SLIDESHOW HEADER ================== */
+header.slideshow {
+  position: relative;
+  overflow: hidden;
+  height: 400px;
+  color: white;
+  font-family: 'Playfair Display', serif;
+}
+
+header.slideshow .slide {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  padding: 80px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header.slideshow .slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+header.slideshow .slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+header.slideshow h1,
+header.slideshow p {
+  margin: 0 auto;
+  max-width: 600px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+header.slideshow .slide.active h1,
+header.slideshow .slide.active p {
+  animation-delay: 0.3s;
+  opacity: 1;
+}
+
+header.slideshow .slide.active p {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header.slideshow .nav-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+header.slideshow .nav-dots .dot {
+  width: 15px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  border: none;
+}
+
+header.slideshow .nav-dots .dot.active {
+  background: #ff9800;
+}
+
+/* ================== SECTIONS (with fade-in) ================== */
+section {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  color: #0077ff;
+  margin-bottom: 10px;
+}
+
+/* ================== CONTACT LINKS ================== */
+section#contact ul {
+  padding: 0;
+  list-style: none;
+}
+
+section#contact ul li {
+  margin-bottom: 10px;
+}
+
+section#contact ul li a {
+  color: #0077ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+section#contact ul li a:hover {
+  color: #ff9800;
+}
+
+/* ================== FOOTER ================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  color: #fff;
+  font-size: 0.9em;
+  margin-top: 40px;
+}
+
+/* ================== EMAIL TOGGLE FADE ================== */
+#email-address {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+#email-address.visible {
+  opacity: 1;
+  visibility: visible;
+}

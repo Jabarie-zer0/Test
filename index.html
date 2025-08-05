@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Personal Website</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome CDN for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="#" data-section="about">About</a></li>
+      <li><a href="#" data-section="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Slideshow Header -->
+  <header class="slideshow">
+    <div class="slide active" style="background-image: url('images/bg1.jpg');">
+      <h1>Welcome to My Website</h1>
+      <p>Hi, I'm Jabarie Tulloch, a web design enthusiast!</p>
+    </div>
+    <div class="slide" style="background-image: url('images/bg2.jpg');">
+      <h1>Creating Amazing Websites</h1>
+      <p>Learning and growing every day.</p>
+    </div>
+    <div class="slide" style="background-image: url('images/bg3.jpg');">
+      <h1>Design Meets Functionality</h1>
+      <p>Building sleek and modern web experiences.</p>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+      <button class="dot active" data-slide="0"></button>
+      <button class="dot" data-slide="1"></button>
+      <button class="dot" data-slide="2"></button>
+    </div>
+  </header>
+
+  <!-- Sections -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am learning web design from scratch and I am excited to take on this journey.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Connect with me on:</p>
+    <ul>
+      <li>
+        <a href="#" >
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/justjabarie_drafts" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i> Instagram
+        </a>
+      </li>
+      <li>
+        <a href="#" id="email-toggle">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+        <span id="email-address">
+          <a href="mailto:zero.cyberzip@gmail.com">zero.cyberzip@gmail.com</a>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Jabarie Tulloch</p>
+  </footer>
+
+  <!-- Slideshow Script -->
+  <script>
+    const slides = document.querySelectorAll('header.slideshow .slide');
+    const dots = document.querySelectorAll('header.slideshow .dot');
+    let currentIndex = 0;
+    const slideInterval = 5000;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+        dots[i].classList.toggle('active', i === index);
+      });
+      currentIndex = index;
+    }
+
+    let autoSlide = setInterval(() => {
+      let nextIndex = (currentIndex + 1) % slides.length;
+      showSlide(nextIndex);
+    }, slideInterval);
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoSlide);
+        showSlide(parseInt(dot.dataset.slide));
+        autoSlide = setInterval(() => {
+          let nextIndex = (currentIndex + 1) % slides.length;
+          showSlide(nextIndex);
+        }, slideInterval);
+      });
+    });
+  </script>
+
+  <!-- Section Toggle and Email Toggle -->
+  <script>
+    const navLinks = document.querySelectorAll('nav a[data-section]');
+    const sections = document.querySelectorAll('section');
+    let activeSection = null;
+
+    // Hide all sections initially
+    sections.forEach(sec => sec.classList.remove('active'));
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-section');
+        const targetSection = document.getElementById(targetId);
+
+        if (activeSection && activeSection !== targetSection) {
+          activeSection.classList.remove('active');
+          setTimeout(() => {
+            targetSection.classList.add('active');
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+            activeSection = targetSection;
+          }, 300);
+        } else if (!activeSection) {
+          targetSection.classList.add('active');
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+          activeSection = targetSection;
+        }
+      });
+    });
+
+    // Email toggle script with fade effect
+    const emailToggle = document.getElementById('email-toggle');
+    const emailAddress = document.getElementById('email-address');
+
+    emailToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      emailAddress.classList.toggle('visible');
+    });
+  </script>
+
+</body>
+</html>
